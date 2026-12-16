@@ -1,0 +1,6 @@
+{
+  "name": "BlochenMissao",
+  "description": "Plataforma angolana de micro-serviços, missões urbanas, recompensas digitais e mercados preditivos em Kwanzas (Kz).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

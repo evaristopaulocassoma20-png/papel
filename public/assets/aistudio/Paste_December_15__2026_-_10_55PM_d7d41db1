@@ -1,0 +1,1086 @@
+IMPLEMENTAÇÃO DO SISTEMA DE FORNECEDORES DE LIQUIDEZ, CRIADORES DE MERCADOS, PAGAMENTOS E GESTÃO ADMINISTRATIVA — MARKETPAY
+
+1. OBJETIVO
+
+Implementar no projeto existente MarketPay um sistema completo de:
+
+Fornecedores de liquidez (Liquidity Providers).
+
+Criadores de mercados (Market Creators).
+
+Comissões e remunerações.
+
+Pagamentos e levantamentos.
+
+Gestão de contratos e condições.
+
+Painel administrativo de controlo.
+
+Relatórios financeiros e auditoria.
+
+O sistema deve funcionar com dinheiro real apenas após autorização do Master Admin e validação das condições legais, financeiras e operacionais.
+
+IMPORTANTE:
+
+Não utilizar bots de negociação.
+
+Não criar um projeto novo.
+
+Não substituir a arquitetura atual.
+
+Não redesenhar o site.
+
+Não remover páginas, botões ou funcionalidades existentes.
+
+Não criar um segundo motor financeiro.
+
+Preservar o CLOB, AMM, carteiras, ledger e sistema de autenticação existentes.
+
+Começar em SANDBOX.
+
+Antes de implementar, realizar uma auditoria completa ao projeto.
+
+2. FORNECEDORES DE LIQUIDEZ
+
+Criar um programa para utilizadores ou empresas que desejem fornecer liquidez aos mercados do MarketPay utilizando capital próprio.
+
+2.1. Registo
+
+Criar uma opção chamada "Tornar-me fornecedor de liquidez".
+
+O utilizador deve poder:
+
+Solicitar adesão.
+
+Escolher se é pessoa individual ou empresa.
+
+Apresentar os dados de identificação exigidos.
+
+Consultar os termos e condições.
+
+Aceitar o contrato de fornecedor.
+
+Acompanhar o estado da candidatura.
+
+Estados:
+
+Pendente.
+
+Em análise.
+
+Aprovado.
+
+Rejeitado.
+
+Suspenso.
+
+Encerrado.
+
+A aprovação deve depender do administrador autorizado.
+
+2.2. Painel do fornecedor
+
+Criar uma área privada com:
+
+Capital total disponibilizado.
+
+Capital disponível.
+
+Capital bloqueado em ordens.
+
+Capital em posições.
+
+Shares SIM em carteira.
+
+Shares NÃO em carteira.
+
+Preço médio de aquisição.
+
+Valor atual das posições.
+
+Lucro realizado.
+
+Prejuízo realizado.
+
+Lucro/prejuízo não realizado.
+
+Taxas pagas.
+
+Histórico de operações.
+
+Histórico de depósitos e levantamentos.
+
+Apresentar separadamente saldo disponível, capital comprometido e valorização não realizada.
+
+Não apresentar valorização não realizada como dinheiro disponível para levantamento.
+
+2.3. Colocação de ofertas
+
+O fornecedor poderá:
+
+Criar ofertas de compra SIM.
+
+Criar ofertas de venda SIM.
+
+Criar ofertas de compra NÃO.
+
+Criar ofertas de venda NÃO.
+
+Definir o preço por share.
+
+Definir a quantidade.
+
+Consultar ofertas ativas.
+
+Modificar ofertas ainda não executadas.
+
+Cancelar ofertas ainda não executadas.
+
+As ofertas devem entrar no CLOB existente.
+
+O fornecedor não poderá:
+
+Vender mais shares do que possui ou tem autorização para disponibilizar.
+
+Gastar capital que já esteja comprometido noutras ordens.
+
+Utilizar a reserva protegida da empresa.
+
+Negociar consigo próprio.
+
+Alterar retroativamente operações executadas.
+
+Executar ordens com prioridade preço/tempo, execução parcial e controlo de concorrência.
+
+2.4. Como o fornecedor ganha dinheiro
+
+O sistema deve contabilizar três fontes distintas:
+
+Lucro de negociação: diferença entre preço de aquisição e preço de venda.
+
+Resultado de resolução: pagamento de shares vencedoras, conforme as regras do mercado.
+
+Incentivos de liquidez: recompensas opcionais aprovadas pelo administrador.
+
+Não garantir rendimentos.
+
+Não prometer lucros fixos.
+
+Não pagar incentivos automaticamente sem orçamento aprovado.
+
+O fornecedor deve poder perder dinheiro nas suas posições. O MarketPay não garante a recompra das shares nem cobre perdas de negociação.
+
+2.5. Proteção do capital
+
+Implementar:
+
+Limite de exposição por mercado.
+
+Limite de capital comprometido.
+
+Bloqueio de capital para ordens abertas.
+
+Verificação de saldo antes de cada execução.
+
+Controlo de inventário.
+
+Alertas de risco.
+
+Suspensão de novas ofertas quando forem ultrapassados os limites.
+
+Histórico completo de alterações e cancelamentos.
+
+Os limites devem ser configuráveis pelo administrador.
+
+3. CRIADORES DE MERCADOS
+
+Criar um programa independente para pessoas que pretendam criar mercados no MarketPay.
+
+IMPORTANTE: o criador do mercado não é automaticamente o fornecedor de liquidez.
+
+O criador é responsável por apresentar a pergunta, a descrição, as condições e a proposta de resolução.
+
+3.1. Registo de criador
+
+Criar a opção "Tornar-me criador de mercados".
+
+O candidato poderá:
+
+Solicitar adesão.
+
+Apresentar os dados exigidos.
+
+Aceitar as condições.
+
+Consultar o estado da candidatura.
+
+Consultar as regras de remuneração.
+
+O administrador deve aprovar ou rejeitar cada candidatura.
+
+3.2. Criação de mercados
+
+O criador poderá submeter:
+
+Pergunta do mercado.
+
+Descrição.
+
+Categoria.
+
+Data de abertura.
+
+Data de encerramento.
+
+Condições de resolução.
+
+Fonte oficial de informação.
+
+Resultado possível SIM/NÃO.
+
+Evidências e referências relevantes.
+
+O mercado só será publicado depois da aprovação administrativa e das verificações necessárias.
+
+O criador não poderá resolver unilateralmente o próprio mercado.
+
+3.3. Remuneração do criador
+
+Criar um sistema de comissão configurável.
+
+MODELO INICIAL PROPOSTO:
+
+20% da receita líquida elegível das taxas de negociação do mercado para o criador.
+
+80% para o MarketPay.
+
+A percentagem deve ser configurável pelo administrador.
+
+IMPORTANTE:
+
+A comissão do criador deve ser calculada sobre as taxas efetivamente recebidas pela plataforma, depois das deduções elegíveis previamente definidas.
+
+Nunca calcular a comissão sobre:
+
+Depósitos.
+
+Levantamentos.
+
+Volume bruto negociado.
+
+Capital dos fornecedores.
+
+Saldo das carteiras dos utilizadores.
+
+Dinheiro destinado ao pagamento de shares vencedoras.
+
+Se um mercado não gerar taxas elegíveis, não existe comissão a pagar ao criador.
+
+Permitir diferentes percentagens por criador ou mercado, desde que autorizadas e registadas.
+
+3.4. Painel do criador
+
+Apresentar:
+
+Mercados submetidos.
+
+Mercados aprovados.
+
+Mercados ativos.
+
+Mercados encerrados.
+
+Volume negociado.
+
+Taxas efetivamente geradas.
+
+Comissão acumulada.
+
+Comissão pendente.
+
+Comissão aprovada.
+
+Comissão paga.
+
+Histórico de pagamentos.
+
+Motivos de rejeição ou suspensão.
+
+4. SISTEMA DE TAXAS
+
+Criar um módulo administrativo de configuração de taxas.
+
+Todas as taxas devem ser configuráveis, com histórico de alterações e data de entrada em vigor.
+
+4.1. Taxa de negociação
+
+Criar uma taxa de negociação configurável.
+
+Valor inicial sugerido para SANDBOX: 1% por execução.
+
+O administrador poderá alterar a taxa.
+
+O cálculo deve utilizar o valor efetivamente executado, nunca o valor total de uma ordem não executada.
+
+Suportar:
+
+Compra Market.
+
+Compra Limit executada.
+
+Venda Market.
+
+Venda Limit executada.
+
+Execução parcial.
+
+Definir claramente quem paga a taxa, a base de cálculo e a forma de arredondamento.
+
+Não cobrar duas vezes pela mesma execução.
+
+4.2. Taxa do fornecedor
+
+A participação do fornecedor deve ser calculada separadamente.
+
+O lucro de spread pertence ao fornecedor, descontadas as taxas aplicáveis.
+
+Não cobrar uma comissão de fornecedor sem estar prevista nos termos aceites.
+
+4.3. Taxa do criador
+
+Implementar a comissão configurável sobre a receita líquida elegível.
+
+Não permitir que a soma das distribuições ultrapasse a receita realmente disponível.
+
+4.4. Histórico de taxas
+
+Guardar:
+
+Percentagem anterior.
+
+Nova percentagem.
+
+Administrador responsável.
+
+Data e hora.
+
+Motivo da alteração.
+
+Mercados abrangidos.
+
+As alterações devem aplicar-se prospectivamente e não modificar comissões já liquidadas.
+
+5. PAGAMENTOS E LEVANTAMENTOS
+
+Criar um sistema de pagamentos independente para fornecedores e criadores, integrado com as carteiras e o ledger existentes.
+
+5.1. Métodos de recebimento
+
+Permitir configurar métodos disponíveis e efetivamente integrados, tais como:
+
+Transferência bancária.
+
+IBAN.
+
+Referência de pagamento.
+
+Outros métodos de pagamento autorizados e suportados pelo MarketPay.
+
+Não apresentar métodos como disponíveis se ainda não estiverem integrados.
+
+Os dados bancários devem ser protegidos e acessíveis apenas a utilizadores autorizados.
+
+5.2. Fluxo de pagamento
+
+Estados:
+
+Pendente.
+
+Em verificação.
+
+Aprovado.
+
+Em processamento.
+
+Pago.
+
+Rejeitado.
+
+Falhado.
+
+Cancelado.
+
+Cada pagamento deve possuir:
+
+Identificador único.
+
+Beneficiário.
+
+Tipo de pagamento.
+
+Valor em Kz.
+
+Método.
+
+Referência.
+
+Data de criação.
+
+Data de aprovação.
+
+Data de liquidação.
+
+Responsável pela aprovação.
+
+Comprovativo, quando aplicável.
+
+5.3. Levantamentos
+
+O utilizador deverá:
+
+Solicitar levantamento.
+
+Selecionar método de recebimento.
+
+Informar o valor.
+
+Confirmar os dados.
+
+Consultar o estado.
+
+O sistema deve verificar:
+
+Saldo disponível.
+
+Capital bloqueado.
+
+Comissões pendentes.
+
+Identidade e elegibilidade do beneficiário.
+
+Limites de levantamento.
+
+Controlos antifraude.
+
+Não permitir levantamento de lucros não realizados.
+
+Não permitir que um pagamento seja executado duas vezes.
+
+5.4. Aprovação
+
+Criar fluxo de aprovação administrativo.
+
+Pagamentos acima de um limite configurável devem exigir uma segunda aprovação.
+
+Master Admin deve poder definir limites e autorizações.
+
+O administrador que cria um pagamento não deve aprovar sozinho pagamentos que exijam dupla autorização.
+
+6. PAINEL ADMINISTRATIVO
+
+Adicionar ao painel administrativo existente uma secção:
+
+"Gestão de Liquidez e Criadores"
+
+Não criar um painel administrativo independente se já existir uma estrutura de administração no projeto.
+
+6.1. Gestão de fornecedores
+
+O administrador poderá:
+
+Consultar fornecedores.
+
+Aprovar candidaturas.
+
+Rejeitar candidaturas.
+
+Suspender fornecedores.
+
+Reativar fornecedores.
+
+Consultar capital disponibilizado.
+
+Consultar ordens abertas.
+
+Consultar posições.
+
+Definir limites de exposição.
+
+Definir mercados autorizados.
+
+Consultar lucros e perdas.
+
+Consultar histórico financeiro.
+
+6.2. Gestão de criadores
+
+O administrador poderá:
+
+Consultar criadores.
+
+Aprovar candidaturas.
+
+Rejeitar candidaturas.
+
+Suspender criadores.
+
+Consultar os mercados de cada criador.
+
+Aprovar mercados submetidos.
+
+Definir comissão por criador.
+
+Definir comissão por mercado.
+
+Suspender remuneração em caso de investigação.
+
+Consultar pagamentos e histórico.
+
+Qualquer suspensão de comissão deve possuir motivo, evidência e registo de auditoria.
+
+6.3. Gestão de pagamentos
+
+Criar uma tabela com:
+
+Beneficiário.
+
+Categoria: fornecedor ou criador.
+
+Valor.
+
+Método.
+
+Estado.
+
+Data.
+
+Referência.
+
+Aprovador.
+
+Adicionar filtros por data, estado, beneficiário e categoria.
+
+Permitir aprovar, rejeitar e consultar comprovativos conforme as permissões administrativas.
+
+6.4. Gestão de taxas
+
+Criar uma área onde o administrador possa:
+
+Alterar taxa de negociação.
+
+Definir comissão dos criadores.
+
+Configurar incentivos de liquidez.
+
+Definir limites mínimos e máximos.
+
+Configurar limites de levantamentos.
+
+Definir requisitos de elegibilidade.
+
+Consultar o histórico das alterações.
+
+6.5. Separação de permissões
+
+MASTER ADMIN:
+
+Configuração global.
+
+Aprovação de regras financeiras.
+
+Ativação do modo REAL.
+
+Gestão dos limites da tesouraria.
+
+Autorizações financeiras de alto valor.
+
+ADMINISTRADOR OPERACIONAL:
+
+Analisar candidaturas.
+
+Gerir mercados.
+
+Consultar fornecedores.
+
+Analisar pagamentos.
+
+Executar operações dentro dos limites autorizados.
+
+FINANCE ADMIN:
+
+Verificar pagamentos.
+
+Conferir ledger.
+
+Aprovar operações financeiras dentro das permissões.
+
+Consultar relatórios.
+
+Nenhum administrador deve poder apagar ou alterar retroativamente registos financeiros.
+
+7. ARQUITETURA FINANCEIRA E LEDGER
+
+Antes de implementar, identificar o motor financeiro que atualmente possui autoridade no MarketPay.
+
+Reutilizar o ledger existente.
+
+Criar registos contabilísticos separados para:
+
+Capital dos fornecedores.
+
+Ordens bloqueadas.
+
+Compras de shares.
+
+Vendas de shares.
+
+Lucros realizados.
+
+Perdas realizadas.
+
+Valorização não realizada.
+
+Taxas da plataforma.
+
+Comissões dos criadores.
+
+Incentivos de liquidez.
+
+Pagamentos.
+
+Levantamentos.
+
+Separar rigorosamente:
+
+Dinheiro pertencente aos utilizadores.
+
+Capital dos fornecedores.
+
+Receita da plataforma.
+
+Comissões devidas aos criadores.
+
+Reserva da empresa.
+
+Não utilizar depósitos de clientes para pagar comissões ou despesas da empresa.
+
+Não contabilizar depósitos como receita.
+
+Não contabilizar ordens abertas como negociações executadas.
+
+Todas as operações devem possuir referência única e ser idempotentes.
+
+Executar as movimentações financeiras em transações atómicas.
+
+8. TESOURARIA DA EMPRESA
+
+Preservar as regras financeiras já definidas para o MarketPay:
+
+Tesouraria total: 250.000 Kz.
+
+Capital máximo alocável: 200.000 Kz.
+
+Reserva protegida: 50.000 Kz.
+
+A reserva de 50.000 Kz é inviolável.
+
+O sistema de fornecedores externos deve manter capital separado da tesouraria empresarial.
+
+Não misturar os fundos dos fornecedores com os fundos da empresa.
+
+Não permitir que a implementação desta funcionalidade altere automaticamente a política de liquidez empresarial.
+
+9. SEGURANÇA E AUDITORIA
+
+Implementar:
+
+Controlo de acesso por função.
+
+Verificação de permissões no backend.
+
+Registos de auditoria.
+
+Proteção dos dados bancários.
+
+Prevenção de fraude.
+
+Proteção contra pagamentos duplicados.
+
+Verificação de saldos.
+
+Controlo de concorrência.
+
+Registo de alterações de taxas.
+
+Histórico de aprovação.
+
+Proteção contra manipulação de comissões.
+
+Reconciliação de pagamentos.
+
+A interface nunca deve ser a autoridade final para validar saldos ou autorizar pagamentos.
+
+Todas as validações financeiras devem ocorrer no backend.
+
+10. TESTES OBRIGATÓRIOS
+
+Testar:
+
+Registo de fornecedor.
+
+Aprovação de fornecedor.
+
+Rejeição e suspensão.
+
+Depósito de capital.
+
+Criação de ofertas SIM e NÃO.
+
+Compra e venda de shares.
+
+Execuções parciais.
+
+Cancelamento de ordens.
+
+Cálculo de lucro e prejuízo.
+
+Registo de comissões.
+
+Registo de criadores.
+
+Aprovação de mercados.
+
+Cálculo de comissão do criador.
+
+Pedido de levantamento.
+
+Aprovação de pagamento.
+
+Rejeição de pagamento.
+
+Prevenção de pagamentos duplicados.
+
+Proteção da reserva empresarial.
+
+Separação dos saldos.
+
+Controlo de permissões administrativas.
+
+Testes de concorrência.
+
+Reconciliação integral do ledger.
+
+Executar testes com vários utilizadores simultâneos.
+
+Não ativar o modo REAL se existirem inconsistências financeiras.
+
+11. EXPERIÊNCIA DO UTILIZADOR
+
+Manter o design dark moderno existente.
+
+Criar interfaces consistentes com o restante MarketPay.
+
+Adicionar:
+
+Página de adesão a fornecedor.
+
+Painel do fornecedor.
+
+Página de adesão a criador.
+
+Painel do criador.
+
+Histórico de comissões.
+
+Histórico de pagamentos.
+
+Gestão administrativa de fornecedores.
+
+Gestão administrativa de criadores.
+
+Gestão administrativa de pagamentos.
+
+Configuração de taxas.
+
+Não duplicar páginas existentes quando for possível ampliar os componentes atuais.
+
+Não eliminar funcionalidades anteriores.
+
+12. RELATÓRIO FINAL OBRIGATÓRIO
+
+Depois da implementação, apresentar:
+
+Diagnóstico da arquitetura existente.
+
+Funcionalidades encontradas e reutilizadas.
+
+Ficheiros criados.
+
+Ficheiros modificados.
+
+Alterações na base de dados.
+
+Endpoints criados ou modificados.
+
+Regras financeiras implementadas.
+
+Fórmulas das taxas e comissões.
+
+Fluxos de pagamento.
+
+Permissões administrativas.
+
+Testes executados e respetivos resultados.
+
+Problemas ainda existentes.
+
+Funcionalidades que dependem de integrações externas.
+
+Confirmação do estado SANDBOX/REAL.
+
+CRITÉRIO FINAL DE ACEITAÇÃO
+
+A funcionalidade só será considerada concluída quando:
+
+Um fornecedor conseguir registar-se, ser aprovado e colocar ofertas.
+
+As negociações forem executadas pelo CLOB existente.
+
+O capital do fornecedor estiver corretamente contabilizado.
+
+O lucro e prejuízo forem calculados corretamente.
+
+Um criador conseguir submeter mercados e consultar as suas comissões.
+
+As comissões forem calculadas apenas sobre receitas elegíveis.
+
+Os pagamentos forem registados e controlados.
+
+O administrador conseguir gerir fornecedores, criadores, taxas e pagamentos.
+
+O ledger não apresentar diferenças.
+
+Os testes financeiros forem aprovados.
+
+Não declarar a implementação concluída com base apenas na interface. Todas as operações devem funcionar realmente no backend e na base de dados.
+
+Implementar por etapas, começando pela auditoria e apresentando os resultados antes de efetuar alterações estruturais.      analiza e coruaja os erros e meprmenta     e CORREÇÃO CRÍTICA — ATUALIZAÇÃO DE PREÇOS E PROBABILIDADES EM TEMPO REAL NO MARKETPAY
+Quero que analises e corrijas um problema crítico no sistema de negociação do MarketPay.
+1. PROBLEMA IDENTIFICADO
+Atualmente, quando um utilizador compra shares SIM ou NÃO, a operação é aceite e executada, mas a percentagem apresentada no mercado continua igual.
+
+Exemplo:
+- Antes da compra: SIM 60% — 600 Kz.
+- O utilizador compra shares SIM.
+- A compra é aceite.
+- Depois da compra, o mercado continua a mostrar SIM 60% — 600 Kz.
+Isto está incorreto porque o preço apresentado não reflete a nova situação do mercado.
+
+O mesmo problema poderá provocar inconsistências quando vários utilizadores estiverem a negociar simultaneamente.
+2. OBJETIVO PRINCIPAL
+Implementar um sistema de atualização dinâmica e em tempo real dos preços, percentagens e liquidez dos mercados.
+
+Sempre que uma ordem for executada, o sistema deverá recalcular o preço atual e atualizar imediatamente os dados apresentados a todos os utilizadores que estejam a visualizar aquele mercado.
+
+A correção deve funcionar para:
+- Compra Market de SIM.
+- Compra Market de NÃO.
+- Venda Market de SIM.
+- Venda Market de NÃO.
+- Compra Limit de SIM.
+- Compra Limit de NÃO.
+- Venda Limit de SIM.
+- Venda Limit de NÃO.
+- Execuções parciais.
+- Ordens executadas por vários utilizadores simultaneamente.
+3. AUDITORIA ANTES DE MODIFICAR
+Antes de escrever ou modificar código:
+1. Analisa como o MarketPay calcula atualmente os preços.
+2. Identifica de onde vem a percentagem apresentada no frontend.
+3. Verifica se o frontend utiliza valores fixos, dados em cache ou valores antigos.
+4. Analisa o funcionamento do CLOB e do AMM.
+5. Identifica qual motor é responsável pelo preço oficial.
+6. Verifica se as compras e vendas estão realmente a atualizar o livro de ordens e as posições.
+7. Verifica se existe algum evento de atualização em tempo real.
+8. Identifica problemas de concorrência e inconsistência entre frontend, backend e base de dados.
+Não cries um segundo motor de preços. Não dupliques a lógica financeira.
+4. REGRAS PARA RECALCULAR OS PREÇOS
+O sistema deve utilizar uma única fonte oficial de preços.
+Quando existir negociação CLOB:
+O preço deverá refletir o livro de ordens e as execuções reais.
+
+Calcular e apresentar:
+- Melhor preço de compra (Best Bid).
+- Melhor preço de venda (Best Ask).
+- Spread.
+- Último preço negociado (Last Trade).
+- Preço de referência atual (Midpoint), quando existir um bid e ask válidos.
+- Percentagem de referência.
+Não utilizar automaticamente o último preço negociado como se fosse sempre o preço atual de execução.
+Quando existir AMM:
+O preço deverá ser recalculado através do estado atualizado do AMM, utilizando a fórmula e os parâmetros que já estão implementados no MarketPay.
+
+Se o sistema utilizar LMSR, verificar a função de custo, a quantidade de shares e a liquidez disponível.
+
+A atualização deve considerar o impacto da ordem executada sobre o preço.
+Importante:
+Uma ordem Limit que ainda não foi executada NÃO deve alterar o último preço negociado nem o preço de referência como se tivesse ocorrido uma transação.
+
+Quando uma ordem Limit for executada total ou parcialmente, atualizar os preços com base na execução efetiva.
+5. ATUALIZAÇÃO EM TEMPO REAL
+Implementar um mecanismo de atualização em tempo real através da infraestrutura já existente.
+
+Sempre que uma execução for confirmada pelo backend, emitir um evento com:
+- marketId;
+- outcome (SIM ou NÃO);
+- preço de execução;
+- quantidade executada;
+- volume negociado;
+- melhor preço de compra;
+- melhor preço de venda;
+- último preço negociado;
+- preço de referência;
+- percentagem atual;
+- liquidez disponível;
+- timestamp;
+- versão do estado do mercado.
+Todos os utilizadores que estejam a visualizar aquele mercado devem receber a atualização sem precisarem de atualizar a página.
+
+Utilizar WebSocket ou a solução de comunicação em tempo real já existente no projeto.
+
+Se existir Firebase, Firestore ou outro mecanismo de sincronização, analisar primeiro se pode ser aproveitado. Não criar infraestrutura duplicada sem necessidade.
+6. CORREÇÃO DO FRONTEND
+Corrigir os componentes que apresentam:
+- Percentagem SIM.
+- Percentagem NÃO.
+- Preço SIM em Kz.
+- Preço NÃO em Kz.
+- Livro de ordens.
+- Última negociação.
+- Spread.
+- Volume negociado.
+Os componentes devem receber os novos dados do backend e atualizar automaticamente a interface.
+
+Eliminar valores fixos, como 60%, sempre que estejam a ser utilizados como dados reais de mercado.
+
+Não permitir que o frontend invente ou calcule independentemente o preço oficial.
+
+O backend deve ser a autoridade sobre o estado financeiro e os preços.
+7. COMPRAS MARKET E LIMIT
+Market Order
+Quando um utilizador enviar uma ordem Market:
+1. Validar o saldo disponível.
+2. Verificar a liquidez e as ofertas disponíveis.
+3. Executar a ordem de acordo com as regras de prioridade preço/tempo.
+4. Permitir execução parcial quando necessário.
+5. Atualizar posições e saldos.
+6. Atualizar o livro de ordens.
+7. Recalcular os preços.
+8. Confirmar a transação na base de dados.
+9. Emitir o evento em tempo real.
+10. Atualizar imediatamente a interface do comprador e dos restantes utilizadores.
+Limit Order
+Quando um utilizador enviar uma ordem Limit:
+1. Validar o saldo disponível.
+2. Registar a ordem no livro de ordens.
+3. Verificar se existe uma ordem compatível.
+4. Executar imediatamente a quantidade compatível.
+5. Manter a quantidade restante no livro de ordens.
+6. Atualizar os preços apenas com base nas execuções efetivas e na metodologia oficial de referência.
+7. Emitir os eventos correspondentes.
+8. CONCORRÊNCIA E VÁRIOS UTILIZADORES
+Esta parte é obrigatória.
+
+O sistema deve funcionar corretamente quando vários utilizadores compram ou vendem simultaneamente.
+
+Implementar:
+- Transações atómicas na base de dados.
+- Bloqueio ou controlo de concorrência adequado.
+- Controlo de versões do estado do mercado.
+- Idempotência para impedir execuções duplicadas.
+- Atualização consistente de saldos e posições.
+- Prevenção de double spending.
+- Publicação de eventos apenas depois da confirmação da transação.
+- Rejeição de ordens que utilizem um estado financeiro desatualizado quando isso puder comprometer a execução.
+O sistema deve garantir que duas compras simultâneas não utilizem incorretamente o mesmo saldo ou a mesma liquidez.
+9. EVITAR ATUALIZAÇÕES INCORRETAS
+Não atualizar a percentagem simplesmente adicionando ou retirando uma quantidade arbitrária.
+
+Não assumir que uma compra de SIM aumenta sempre a percentagem SIM por uma quantidade fixa.
+
+O impacto depende do motor de negociação, da liquidez, do livro de ordens e das ordens efetivamente executadas.
+
+Não utilizar dados fictícios para simular atualizações.
+
+Não permitir que uma atualização antiga sobrescreva uma atualização mais recente.
+
+Utilizar a versão do mercado ou sequência dos eventos para manter a ordem correta.
+10. TESTES OBRIGATÓRIOS
+Criar testes automatizados para os seguintes cenários:
+
+Teste A — Compra Market SIM
+- Mercado começa com SIM a 60%.
+- Executar uma compra Market de SIM.
+- Confirmar que o preço é recalculado.
+- Confirmar que a percentagem apresentada corresponde ao novo preço oficial.
+Teste B — Compra Market NÃO
+- Executar uma compra Market de NÃO.
+- Confirmar a atualização dos preços SIM e NÃO.
+Teste C — Compra Limit sem execução
+- Registar uma ordem Limit sem contraparte.
+- Confirmar que o último preço negociado não muda.
+- Confirmar a atualização do livro de ordens.
+Teste D — Compra Limit com execução
+- Registar uma ordem Limit compatível com outra ordem.
+- Confirmar a execução.
+- Confirmar a atualização do preço e da percentagem.
+Teste E — Execução parcial
+- Executar apenas uma parte da ordem.
+- Confirmar que os preços refletem apenas a quantidade executada.
+Teste F — Vários utilizadores
+- Simular pelo menos 50 utilizadores a enviar ordens simultaneamente.
+- Confirmar que não existem saldos duplicados.
+- Confirmar que não existem execuções duplicadas.
+- Confirmar que o estado final do mercado é consistente.
+- Confirmar que todos recebem a atualização mais recente.
+Teste G — Atualizações fora de ordem
+- Simular eventos atrasados.
+- Confirmar que uma versão antiga não substitui uma versão mais recente.
+11. CRITÉRIOS DE ACEITAÇÃO
+A correção só será considerada concluída quando:
+- Uma execução alterar corretamente o estado do mercado.
+- O preço oficial for recalculado pelo backend.
+- A percentagem acompanhar o novo preço.
+- SIM e NÃO forem atualizados de forma coerente com o modelo financeiro utilizado.
+- A atualização chegar aos restantes utilizadores em tempo real.
+- Market e Limit funcionarem corretamente.
+- Ordens não executadas não forem tratadas como transações concluídas.
+- Execuções parciais forem refletidas corretamente.
+- Não existirem divergências entre frontend, backend e base de dados.
+- Os testes de concorrência forem aprovados.
+12. RESTRIÇÕES IMPORTANTES
+- Não redesenhar o site.
+- Não remover páginas.
+- Não remover botões.
+- Não alterar a identidade visual dark do MarketPay.
+- Não substituir o motor CLOB ou AMM sem justificação técnica.
+- Não criar um segundo sistema de preços.
+- Não alterar as regras da tesouraria.
+- Não ativar o modo REAL.
+- Manter o MarketPay em SANDBOX durante os testes.
+- Preservar todas as funcionalidades que já estejam a funcionar.
+13. RELATÓRIO FINAL
+Depois de implementar a correção, apresentar:
+1. Causa exata do problema.
+2. Ficheiros que foram modificados.
+3. Componentes do frontend corrigidos.
+4. Funções do backend corrigidas.
+5. Alterações realizadas na base de dados.
+6. Sistema de atualização em tempo real implementado.
+7. Testes executados e respetivos resultados.
+8. Problemas que ainda permanecem.
+Não declarar a correção concluída apenas porque a percentagem mudou visualmente.
+
+É obrigatório demonstrar que o preço atualizado vem do estado real do motor de negociação e que todos os utilizadores recebem a mesma informação consistente.
+
+OBJETIVO FINAL: o MarketPay deve comportar-se como um verdadeiro mercado de negociação em tempo real, no qual cada execução pode alterar os preços e as percentagens de acordo com a liquidez e as regras do motor de negociação.
